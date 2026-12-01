@@ -317,6 +317,15 @@ describe('Snowflake', () => {
 			const timestamp = snowflake.timestampFrom(3_971_046_231_244_935_168n);
 			expect(timestamp).toBe(2_524_608_000_000);
 		});
+
+		// Ids past 2^53 lose their low bits as a double, and that rounding must not carry into the next millisecond.
+		test.each([3_968n, 4_095n])('GIVEN id at the end of a millisecond (increment %s) THEN returns the stored timestamp', (increment) => {
+			const id = snowflake.generate({ timestamp: 2_524_608_000_000, workerId: 31n, processId: 31n, increment });
+
+			expect(snowflake.timestampFrom(id)).toBe(2_524_608_000_000);
+			expect(snowflake.timestampFrom(id.toString())).toBe(2_524_608_000_000);
+			expect(snowflake.timestampFrom(id)).toBe(Number(snowflake.deconstruct(id).timestamp));
+		});
 	});
 
 	describe.each([
