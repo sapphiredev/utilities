@@ -19,8 +19,6 @@ export const MaximumProcessId = 0b11111n;
  */
 export const MaximumIncrement = 0b111111111111n;
 
-const TimestampFieldDivisor = 2 ** 22;
-
 /**
  * A class for generating and deconstructing Twitter snowflakes.
  *
@@ -197,7 +195,7 @@ export class Snowflake {
 	 * @returns The UNIX timestamp that is stored in `id`.
 	 */
 	public timestampFrom(id: bigint | string): number {
-		return Math.floor(Number(id) / TimestampFieldDivisor) + this[EpochNumberSymbol];
+		return Number(BigInt(id) >> 22n) + this[EpochNumberSymbol];
 	}
 
 	/**
