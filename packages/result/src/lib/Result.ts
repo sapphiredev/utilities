@@ -1,5 +1,6 @@
 /* eslint-disable promise/prefer-await-to-callbacks */
 /* eslint-disable @typescript-eslint/no-use-before-define, jsdoc/no-undefined-types */
+import { AsyncResult } from './AsyncResult';
 import { isFunction, returnThis, type Awaitable, type If } from './common/utils';
 import { none, some, type None, type Option, type Some } from './Option';
 import { ResultError } from './ResultError';
@@ -925,6 +926,20 @@ export class Result<T, E, const Success extends boolean = boolean> {
 	}
 
 	/**
+	 * Wraps the result in an {@link AsyncResult}, so that asynchronous operations can be chained on it.
+	 *
+	 * @example
+	 * ```typescript
+	 * const x = ok(2).toAsync().map(async (value) => value * 2);
+	 * assert.equal(await x, ok(4));
+	 * ```
+	 * This is an extension not supported in Rust
+	 */
+	public toAsync(): AsyncResult<T, E> {
+		return AsyncResult.from<T, E>(this);
+	}
+
+	/**
 	 * Checks whether or not `other` equals with self.
 	 *
 	 * @param other - The other result to compare.
@@ -1272,7 +1287,7 @@ function resolve<T, E>(value: Result.Resolvable<T, E>): Result<T, E> {
 	return Result.isResult(value) ? value : ok(value);
 }
 
-async function* unwrapSafeAsync<T, E>(result: Promise<Result<T, E>>): AsyncGenerator<Err<E>, T> {
+async function* unwrapSafeAsync<T, E>(result: PromiseLike<Result<T, E>>): AsyncGenerator<Err<E>, T> {
 	const _result = await result;
 	return yield* _result.unwrapSafe();
 }
@@ -1291,5 +1306,5 @@ export type UnwrapErrArray<T extends readonly AnyResult[] | []> = Result.UnwrapE
 
 export interface SafeTryOptions {
 	$: typeof UnwrapSafeProperty;
-	$async<T, E>(result: Promise<Result<T, E>>): AsyncGenerator<Err<E>, T>;
+	$async<T, E>(result: PromiseLike<Result<T, E>>): AsyncGenerator<Err<E>, T>;
 }

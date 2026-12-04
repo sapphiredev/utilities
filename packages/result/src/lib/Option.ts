@@ -1,5 +1,6 @@
 /* eslint-disable promise/prefer-await-to-callbacks */
 /* eslint-disable @typescript-eslint/no-use-before-define, jsdoc/no-undefined-types */
+import { AsyncOption } from './AsyncOption';
 import { isFunction, returnThis, type Awaitable, type If } from './common/utils';
 import { OptionError } from './OptionError';
 import { err, type Result, ok, type Err, type Ok } from './Result';
@@ -796,6 +797,20 @@ export class Option<T, Exists extends boolean = boolean> {
 			some: async (value) => some(await value), // NOSONAR
 			none: async () => none
 		});
+	}
+
+	/**
+	 * Wraps the option in an {@link AsyncOption}, so that asynchronous operations can be chained on it.
+	 *
+	 * @example
+	 * ```typescript
+	 * const x = some(2).toAsync().map(async (value) => value * 2);
+	 * assert.equal(await x, some(4));
+	 * ```
+	 * This is an extension not supported in Rust
+	 */
+	public toAsync(): AsyncOption<T> {
+		return AsyncOption.from<T>(this);
 	}
 
 	/**

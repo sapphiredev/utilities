@@ -1,6 +1,6 @@
 /* eslint-disable promise/prefer-await-to-callbacks */
 import { setTimeout } from 'node:timers/promises';
-import { err, none, ok, Option, Result, ResultError, some, type Err, type None, type Ok, type Some } from '../src/index';
+import { err, none, ok, Option, Result, ResultError, some, type AsyncResult, type Err, type None, type Ok, type Some } from '../src/index';
 import { error, makeThrow } from './shared';
 
 describe('Result', () => {
@@ -739,6 +739,20 @@ describe('Result', () => {
 			});
 		});
 
+		describe('toAsync', () => {
+			test('GIVEN ok THEN returns AsyncResult resolving to self', async () => {
+				const x = ok(2);
+
+				await expect<AsyncResult<number, any>>(x.toAsync()).resolves.toBe(x);
+			});
+
+			test('GIVEN err THEN returns AsyncResult resolving to self', async () => {
+				const x = err('Some error message');
+
+				await expect<AsyncResult<any, string>>(x.toAsync()).resolves.toBe(x);
+			});
+		});
+
 		describe('eq', () => {
 			test('GIVEN x=ok(s), y=ok(s) THEN returns true', () => {
 				const x = ok(3);
@@ -1018,6 +1032,21 @@ describe('Result', () => {
 			const result = await Result.safeTry(async function* ({ $, $async }) {
 				const first = yield* ok(1)[$];
 				const second = yield* $async(Result.fromAsync(async () => 2));
+				return ok(first + second);
+			});
+
+			expect(result).toEqual(ok(3));
+		});
+
+		test('GIVEN an AsyncResult THEN $async unwraps it', async () => {
+			// eslint-disable-next-line @typescript-eslint/unbound-method
+			const result = await Result.safeTry(async function* ({ $, $async }) {
+				const first = yield* ok(1)[$];
+				const second = yield* $async(
+					ok(1)
+						.toAsync()
+						.map(async (value) => value + 1)
+				);
 				return ok(first + second);
 			});
 

@@ -21,3 +21,7 @@ export function isPromise(input: any) {
 export function returnThis<U>(this: U): U {
 	return this;
 }
+
+export async function pipe<T, R>(promise: PromiseLike<T>, mapper: (value: T) => Awaitable<R>): Promise<R> {
+	return mapper(await promise);
+}

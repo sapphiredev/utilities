@@ -92,6 +92,33 @@ return returnCode.unwrapOrElse((error) => {
 });
 ```
 
+### Chaining asynchronous operations
+
+`AsyncResult` and `AsyncOption` let you chain operations whose callbacks return promises without awaiting every step. Create them with `AsyncResult.from` / `AsyncOption.from` (which take the same arguments as `Result.fromAsync` / `Option.fromAsync`) or with `result.toAsync()` / `option.toAsync()`. Awaiting one gives back a `Result` or `Option`.
+
+**Old code awaiting every step:**
+
+```typescript
+import { Result } from '@sapphire/result';
+
+const user = await Result.fromAsync(() => fetchUser(id));
+if (user.isErr()) return 'Unknown';
+
+const member = await Result.fromAsync(() => fetchMember(user.unwrap()));
+return member.map((member) => member.displayName).unwrapOr('Unknown');
+```
+
+**New code with `AsyncResult`:**
+
+```typescript
+import { AsyncResult } from '@sapphire/result';
+
+return AsyncResult.from(() => fetchUser(id))
+	.andThen((user) => AsyncResult.from(() => fetchMember(user)))
+	.map((member) => member.displayName)
+	.unwrapOr('Unknown');
+```
+
 ---
 
 ## Buy us some doughnuts
