@@ -30,8 +30,9 @@ function typeHasResultSymbol(checker: ts.TypeChecker, node: ts.CallExpression, t
 	}
 
 	if (isThenableType(checker, node, type)) {
-		const promisedType = checker.getTypeArguments(type as ts.TypeReference)[0];
-		return promisedType !== undefined && typeHasResultSymbol(checker, node, promisedType, resultSymbol);
+		// Resolve what `then` yields: type argument 0 is the `T` of `AsyncResult<T, E>`, not a Result
+		const awaitedType = checker.getAwaitedType(type);
+		return awaitedType !== undefined && awaitedType !== type && typeHasResultSymbol(checker, node, awaitedType, resultSymbol);
 	}
 
 	return type.getSymbol() === resultSymbol;

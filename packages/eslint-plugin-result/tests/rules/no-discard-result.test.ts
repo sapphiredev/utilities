@@ -78,6 +78,27 @@ ruleTester.run('no-discard-result', noDiscardResult, {
 					if (ok(1).isOk()) {}
 				`,
 			name: 'chained Result calls are used by the outer call'
+		},
+		{
+			code: `import { ok, type AsyncResult } from '@sapphire/result';
+					declare function foo(): AsyncResult<number, string>;
+					const result = foo();
+					void foo();
+					function returned() { return foo(); }
+					const value = await ok(1).toAsync().map((value) => value + 1).unwrap();
+					await foo().isOk();
+				`,
+			name: 'AsyncResult is not discarded'
+		},
+		{
+			code: `import { some, type AsyncOption } from '@sapphire/result';
+					declare function foo(): AsyncOption<string>;
+					declare function bar(): PromiseLike<string>;
+					foo();
+					some(1).toAsync().map((value) => value + 1);
+					bar();
+				`,
+			name: 'AsyncOption and unrelated thenables are not Results'
 		}
 	],
 	invalid: [
@@ -228,6 +249,25 @@ ruleTester.run('no-discard-result', noDiscardResult, {
 					messageId: 'discardedResult',
 					line: 4
 				}
+			]
+		},
+		{
+			code: `import { ok, type AsyncResult, type Result } from '@sapphire/result';
+					declare function foo(): AsyncResult<number, string>;
+					declare function nullable(): AsyncResult<number, string> | undefined;
+					declare function thenable(): PromiseLike<Result<number, string>>;
+					foo();
+					await foo();
+					nullable();
+					thenable();
+					ok(1).toAsync().map((value) => value + 1);`,
+			name: 'discarded AsyncResults and Result thenables',
+			errors: [
+				{ messageId: 'discardedResult', line: 5 },
+				{ messageId: 'discardedResult', line: 6 },
+				{ messageId: 'discardedResult', line: 7 },
+				{ messageId: 'discardedResult', line: 8 },
+				{ messageId: 'discardedResult', line: 9 }
 			]
 		}
 	]
