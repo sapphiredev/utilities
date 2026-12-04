@@ -56,6 +56,11 @@ function isDiscardedResult(callExpressionNode: TSESTree.Node): boolean {
 		return false;
 	}
 
+	// `foo().bar` uses the value, so only the outermost call of a chain can be discarded
+	if (callExpressionNode.parent?.type === AST_NODE_TYPES.MemberExpression && callExpressionNode.parent.object === callExpressionNode) {
+		return false;
+	}
+
 	// Check for a variable declaration
 	if (callExpressionNode.parent?.type === AST_NODE_TYPES.VariableDeclarator) {
 		return false;

@@ -71,6 +71,13 @@ ruleTester.run('no-discard-result', noDiscardResult, {
 					void bar(foo());
 				`,
 			name: 'Result is passed into another function'
+		},
+		{
+			code: `import { ok } from '@sapphire/result';
+					const value = ok(1).map((value) => value + 1).unwrap();
+					if (ok(1).isOk()) {}
+				`,
+			name: 'chained Result calls are used by the outer call'
 		}
 	],
 	invalid: [
@@ -192,6 +199,30 @@ ruleTester.run('no-discard-result', noDiscardResult, {
 					null ?? foo();
 					`,
 			name: 'potential discard (??)',
+			errors: [
+				{
+					messageId: 'discardedResult',
+					line: 4
+				}
+			]
+		},
+		{
+			code: `import { ok } from '@sapphire/result';
+					ok(1).map((value) => value + 1);`,
+			name: 'discarded chain reports only the outer call',
+			errors: [
+				{
+					messageId: 'discardedResult',
+					line: 2
+				}
+			]
+		},
+		{
+			code: `import { Result } from '@sapphire/result';
+					async function foo(): Promise<Result<number, string>> {}
+
+					(await foo()).map((value) => value + 1);`,
+			name: 'discarded chain on an awaited Result reports only the outer call',
 			errors: [
 				{
 					messageId: 'discardedResult',
