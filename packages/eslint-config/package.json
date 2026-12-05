@@ -21,13 +21,13 @@
 		"check-update": "cliff-jumper --dry-run"
 	},
 	"dependencies": {
-		"@typescript-eslint/eslint-plugin": "^8.72.2",
-		"@typescript-eslint/parser": "^8.72.2",
+		"@typescript-eslint/eslint-plugin": "^8.74.0",
+		"@typescript-eslint/parser": "^8.74.0",
 		"eslint": "^10.16.0",
 		"eslint-config-neon": "^0.5.4",
 		"eslint-config-prettier": "^10.1.9",
 		"eslint-plugin-prettier": "^5.5.7",
-		"prettier": "^3.10.1",
+		"prettier": "^3.10.2",
 		"typescript": "~6.0.3"
 	},
 	"repository": {
