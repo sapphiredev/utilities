@@ -1,6 +1,6 @@
 {
 	"name": "@sapphire/snowflake",
-	"version": "4.0.0",
+	"version": "4.0.1",
 	"description": "Deconstructs and generates snowflake IDs using BigInts",
 	"author": "@sapphire",
 	"license": "MIT",

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+# [@sapphire/snowflake@4.0.1](https://github.com/sapphiredev/utilities/compare/@sapphire/snowflake@4.0.0...@sapphire/snowflake@4.0.1) - (2026-12-05)
+
+## 🐛 Bug Fixes
+
+- **Snowflake:** Back to BigInt calculation ([11805fa](https://github.com/sapphiredev/utilities/commit/11805fa8427e8128d715b246ae09b94196d47352)) ([#1005](https://github.com/sapphiredev/utilities/pull/1005) by @Jiralite)
+
 # [@sapphire/snowflake@4.0.0](https://github.com/sapphiredev/utilities/compare/@sapphire/snowflake@3.5.5...@sapphire/snowflake@4.0.0) - (2026-11-15)
 
 ## 🏠 Refactor
