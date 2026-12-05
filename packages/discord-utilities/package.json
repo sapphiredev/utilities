@@ -52,7 +52,7 @@
 		"access": "public"
 	},
 	"dependencies": {
-		"discord-api-types": "^0.38.59"
+		"discord-api-types": "^0.38.62"
 	},
 	"devDependencies": {
 		"@favware/cliff-jumper": "^6.1.0",
