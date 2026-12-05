@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+# [@sapphire/result@3.1.0](https://github.com/sapphiredev/utilities/compare/@sapphire/result@3.0.0...@sapphire/result@3.1.0) - (2026-12-05)
+
+## 🚀 Features
+
+- **result:** Add `AsyncResult` and `AsyncOption` ([994e211](https://github.com/sapphiredev/utilities/commit/994e211722ac814232975d13806932f3a1aef890)) ([#1006](https://github.com/sapphiredev/utilities/pull/1006) by @kyranet)
+
 # [@sapphire/result@3.0.0](https://github.com/sapphiredev/utilities/compare/@sapphire/result@2.8.0...@sapphire/result@3.0.0) - (2026-11-15)
 
 ## 🏠 Refactor
