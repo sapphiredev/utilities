@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+# [@sapphire/eslint-plugin-result@3.1.0](https://github.com/sapphiredev/utilities/compare/@sapphire/eslint-plugin-result@3.0.0...@sapphire/eslint-plugin-result@3.1.0) - (2026-12-05)
+
+## 🐛 Bug Fixes
+
+- **eslint-plugin-result:** Report only the outermost call of a discarded chain ([41df3d4](https://github.com/sapphiredev/utilities/commit/41df3d4bed992600bcad757e5e48593e4bdb36c2)) ([#1008](https://github.com/sapphiredev/utilities/pull/1008) by @kyranet)
+- **eslint-plugin-result:** Resolve `@sapphire/result` declarations on Windows ([9c53759](https://github.com/sapphiredev/utilities/commit/9c537590c779b67c5b7df41599cf855d74bb5db6)) ([#1007](https://github.com/sapphiredev/utilities/pull/1007) by @kyranet)
+
+## 🚀 Features
+
+- **eslint-plugin-result:** Report discarded `AsyncResult` values ([d3fe04b](https://github.com/sapphiredev/utilities/commit/d3fe04bf1e3d82fbdb57925352681dd70884c4a2)) ([#1009](https://github.com/sapphiredev/utilities/pull/1009) by @kyranet)
+
 # [@sapphire/eslint-plugin-result@3.0.0](https://github.com/sapphiredev/utilities/compare/@sapphire/eslint-plugin-result@2.0.4...@sapphire/eslint-plugin-result@3.0.0) - (2026-11-15)
 
 ## 🏠 Refactor
