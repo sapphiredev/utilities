@@ -1,5 +1,4 @@
-/* eslint-disable promise/prefer-await-to-callbacks */
-/* eslint-disable jsdoc/no-undefined-types */
+/* eslint-disable promise/prefer-await-to-callbacks, jsdoc/no-undefined-types */
 import { AsyncOption } from './AsyncOption';
 import { pipe, returnThis, type Awaitable } from './common/utils';
 import { err, ok, Result, type AnyResult, type Err, type Ok, type ResultResolvable } from './Result';
