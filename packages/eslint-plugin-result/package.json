@@ -51,11 +51,11 @@
 	},
 	"devDependencies": {
 		"@favware/cliff-jumper": "^6.1.0",
-		"@typescript-eslint/rule-tester": "^8.72.2",
-		"@typescript-eslint/typescript-estree": "^8.72.2",
+		"@typescript-eslint/rule-tester": "^8.74.0",
+		"@typescript-eslint/typescript-estree": "^8.74.0",
 		"@vitest/coverage-v8": "^5.1.2",
 		"eslint": "^10.16.0",
-		"tsdown": "^0.23.7",
+		"tsdown": "^0.23.8",
 		"unplugin-replace": "^0.9.1",
 		"vitest": "^5.1.2"
 	},
