@@ -23,7 +23,7 @@
 		"@commitlint/config-conventional": "^21.3.0",
 		"@favware/cliff-jumper": "^6.1.0",
 		"@favware/npm-deprecate": "^2.0.0",
-		"@sapphire/framework": "^5.5.1",
+		"@sapphire/framework": "^6.0.0",
 		"@types/lodash": "^4.17.28",
 		"@types/node": "^24.19.4",
 		"@types/ws": "^8.18.2",
@@ -43,7 +43,7 @@
 		"rimraf": "^6.1.4",
 		"tsdown": "^0.23.8",
 		"typescript": "~6.0.3",
-		"undici": "^8.14.0",
+		"undici": "^8.14.1",
 		"vite": "^8.4.1",
 		"vitest": "^5.1.2"
 	},
