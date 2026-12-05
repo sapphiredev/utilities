@@ -1,5 +1,5 @@
 import { setTimeout } from 'node:timers/promises';
-import { err, none, ok, Option, OptionError, some, type Err, type None, type Ok, type Some } from '../src/index';
+import { err, none, ok, Option, OptionError, some, type AsyncOption, type Err, type None, type Ok, type Some } from '../src/index';
 import { error, makeThrow } from './shared';
 
 describe('Option', () => {
@@ -712,6 +712,18 @@ describe('Option', () => {
 				const x = none;
 
 				await expect<Promise<None>>(x.intoPromise()).resolves.toEqual(none);
+			});
+		});
+
+		describe('toAsync', () => {
+			test('GIVEN some THEN returns AsyncOption resolving to self', async () => {
+				const x = some(2);
+
+				await expect<AsyncOption<number>>(x.toAsync()).resolves.toBe(x);
+			});
+
+			test('GIVEN none THEN returns AsyncOption resolving to none', async () => {
+				await expect<AsyncOption<any>>(none.toAsync()).resolves.toBe(none);
 			});
 		});
 
