@@ -1,5 +1,6 @@
 import { AST_NODE_TYPES, ESLintUtils, type ParserServices, type TSESTree } from '@typescript-eslint/utils';
 import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 import { isThenableType, isUnionType } from 'tsutils';
 import ts from 'typescript';
 
@@ -11,12 +12,7 @@ const messages = {
 
 type Messages = keyof typeof messages;
 
-const resultPath = createRequire(import.meta.url)
-	.resolve('@sapphire/result')
-	.split('/')
-	.slice(0, -1)
-	.concat('index.d.mts')
-	.join('/');
+const resultPath = join(dirname(createRequire(import.meta.url).resolve('@sapphire/result')), 'index.d.mts');
 
 function getSapphireResultType(service: ParserServices, checker: ts.TypeChecker): ts.Type | null {
 	const file = service.program?.getSourceFile(resultPath);
