@@ -341,8 +341,24 @@ export const ApplicationCommandLimits = {
 
 	/**
 	 * Maximum combined characters allowed in the name, description, and value properties of an application command, its options (including subcommands and groups), and choices.
+	 * Each field counts at its longest localization, including the default value.
 	 */
-	MaximumCombinedCharacters: 4_000
+	MaximumCombinedCharacters: 8_000,
+
+	/**
+	 * Maximum global chat input (slash) commands allowed per application.
+	 */
+	MaximumChatInputCommands: 100,
+
+	/**
+	 * Maximum global user commands allowed per application.
+	 */
+	MaximumUserCommands: 15,
+
+	/**
+	 * Maximum global message commands allowed per application.
+	 */
+	MaximumMessageCommands: 15
 } as const;
 
 /**
@@ -363,6 +379,16 @@ export const ApplicationCommandOptionLimits = {
 	 * Maximum length of choices allowed in the option of an application command.
 	 */
 	MaximumChoicesLength: 25,
+
+	/**
+	 * Maximum characters allowed in the name of a choice of an application command option.
+	 */
+	MaximumChoiceNameCharacters: 100,
+
+	/**
+	 * Maximum characters allowed in the string value of a choice of an application command option.
+	 */
+	MaximumChoiceValueCharacters: 100,
 
 	/**
 	 * Maximum length of string allowed in the string option of an application command.
