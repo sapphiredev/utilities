@@ -54,8 +54,8 @@
 		"@typescript-eslint/rule-tester": "^8.74.0",
 		"@typescript-eslint/typescript-estree": "^8.74.0",
 		"@vitest/coverage-v8": "^5.1.2",
-		"eslint": "^10.16.0",
-		"tsdown": "^0.23.8",
+		"eslint": "^10.17.0",
+		"tsdown": "^0.23.10",
 		"unplugin-replace": "^0.9.1",
 		"vitest": "^5.1.2"
 	},
