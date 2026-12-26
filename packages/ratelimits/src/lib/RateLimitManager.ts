@@ -1,5 +1,50 @@
 import { RateLimit } from './RateLimit';
 
+/**
+ * The serialized form of a {@link RateLimitManager}, as produced by {@link RateLimitManager.export} and consumed by
+ * {@link RateLimitManager.import}.
+ *
+ * @since 3.1.0
+ */
+export interface SerializedRateLimitManager<K = string> {
+	/**
+	 * The non-expired entries of the exported manager.
+	 */
+	entries: SerializedRateLimitEntry<K>[];
+
+	/**
+	 * The amount of times a ratelimit of the exported manager can drip before it's limited.
+	 */
+	limit: number;
+
+	/**
+	 * The amount of milliseconds the ratelimits of the exported manager take to expire.
+	 */
+	time: number;
+}
+
+/**
+ * The serialized form of a single {@link RateLimit} entry.
+ *
+ * @since 3.1.0
+ */
+export interface SerializedRateLimitEntry<K = string> {
+	/**
+	 * The timestamp at which the entry resets back to an available state.
+	 */
+	expires: number;
+
+	/**
+	 * The id the entry belongs to.
+	 */
+	id: K;
+
+	/**
+	 * The remaining amount of times the entry can be dripped before the bucket is empty.
+	 */
+	remaining: number;
+}
+
 export class RateLimitManager<K = string> extends Map<K, RateLimit<K>> {
 	/**
 	 * The amount of milliseconds for the {@link RateLimit | ratelimits} from this manager to expire.
@@ -69,6 +114,56 @@ export class RateLimitManager<K = string> extends Map<K, RateLimit<K>> {
 		if (this.size === 0 && this.sweepInterval !== undefined && this.sweepInterval !== null) {
 			clearInterval(this.sweepInterval);
 			this.sweepInterval = null;
+		}
+	}
+
+	/**
+	 * Returns the serialized state of this manager, discarding expired buckets.
+	 *
+	 * Running timers are not part of the export: the imported manager rebuilds its own state, so a round-trip through
+	 * {@link RateLimitManager.import} restores every non-expired bucket's `remaining` and `expires` exactly.
+	 *
+	 * @example
+	 * ```typescript
+	 * const data = JSON.stringify(manager.export());
+	 * // ...persist `data` in a database and restore it on the next boot:
+	 * manager.import(JSON.parse(data));
+	 * ```
+	 */
+	public export(): SerializedRateLimitManager<K> {
+		const entries: SerializedRateLimitEntry<K>[] = [];
+
+		for (const [id, entry] of this.entries()) {
+			if (entry.expired) continue;
+			entries.push({ id, remaining: entry.remaining, expires: entry.expires });
+		}
+
+		return { time: this.time, limit: this.limit, entries };
+	}
+
+	/**
+	 * Restores the state produced by {@link RateLimitManager.export}.
+	 *
+	 * All current entries are discarded first, expired entries from the data are skipped, and the exported
+	 * `time` and `limit` must match this manager's own configuration so a snapshot cannot silently change them.
+	 *
+	 * @param data - The data as returned by {@link RateLimitManager.export}.
+	 * @throws If the data does not describe a manager with this one's `time` and `limit`.
+	 */
+	public import(data: SerializedRateLimitManager<K>): void {
+		if (data.time !== this.time || data.limit !== this.limit) {
+			throw new Error(
+				`Cannot import a RateLimitManager export with time=${data.time} and limit=${data.limit} into a manager with time=${this.time} and limit=${this.limit}`
+			);
+		}
+
+		this.clear();
+
+		for (const entry of data.entries) {
+			if (entry.expires <= Date.now()) continue;
+			const value = this.create(entry.id);
+			value.remaining = entry.remaining;
+			value.expires = entry.expires;
 		}
 	}
 
