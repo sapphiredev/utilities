@@ -41,6 +41,7 @@ import type {
 	PaginatedMessageInternationalizationContext,
 	PaginatedMessageMessageOptionsUnion,
 	PaginatedMessageOptions,
+	PaginatedMessageFooterTextFormatter,
 	PaginatedMessagePage,
 	PaginatedMessageResolvedPage,
 	PaginatedMessageSelectMenuOptionsFunction,
@@ -264,6 +265,17 @@ export class PaginatedMessage {
 	public static embedFooterSeparator = '•';
 
 	/**
+	 * Custom formatter for the page index shown in the embed footer.
+	 *
+	 * When set it replaces the default composition of {@link PaginatedMessage.pageIndexPrefix} and
+	 * {@link PaginatedMessage.embedFooterSeparator} entirely, which is useful for formats such as `1/10` without spaces.
+	 *
+	 * @defaultValue undefined
+	 * To overwrite this property change it somewhere in a "setup" file, i.e. where you also call `client.login()` for your client.
+	 */
+	public static footerTextFormatter: PaginatedMessageFooterTextFormatter | undefined = undefined;
+
+	/**
 	 * The messages that are currently being handled by a {@link PaginatedMessage}
 	 * The key is the ID of the message that triggered this {@link PaginatedMessage}
 	 *
@@ -443,6 +455,13 @@ export class PaginatedMessage {
 	public embedFooterSeparator = PaginatedMessage.embedFooterSeparator;
 
 	/**
+	 * Custom formatter for the page index shown in the embed footer.
+	 *
+	 * @defaultValue {@link PaginatedMessage.footerTextFormatter} (static property)
+	 */
+	public footerTextFormatter: PaginatedMessageFooterTextFormatter = PaginatedMessage.footerTextFormatter;
+
+	/**
 	 * A list of `customId` that are bound to actions that will stop the {@link PaginatedMessage}
 	 *
 	 * @defaultValue {@link PaginatedMessage.stopPaginatedMessageCustomIds} (static property)
@@ -529,6 +548,7 @@ export class PaginatedMessage {
 		template,
 		pageIndexPrefix,
 		embedFooterSeparator,
+		footerTextFormatter,
 		paginatedMessageData = null
 	}: PaginatedMessageOptions = {}) {
 		if (pages) this.addPages(pages);
@@ -538,6 +558,7 @@ export class PaginatedMessage {
 		this.template = PaginatedMessage.resolveTemplate(template);
 		this.pageIndexPrefix = pageIndexPrefix ?? PaginatedMessage.pageIndexPrefix;
 		this.embedFooterSeparator = embedFooterSeparator ?? PaginatedMessage.embedFooterSeparator;
+		this.footerTextFormatter = footerTextFormatter ?? PaginatedMessage.footerTextFormatter;
 		this.paginatedMessageData = paginatedMessageData;
 	}
 
@@ -1727,9 +1748,11 @@ export class PaginatedMessage {
 			lastEmbed.footer ??= { text: jsonTemplateEmbed?.footer?.text ?? '' };
 
 			if (this.shouldAddFooterToEmbeds) {
-				lastEmbed.footer.text = `${this.pageIndexPrefix ? `${this.pageIndexPrefix} ` : ''}${index + 1} / ${this.pages.length}${
-					lastEmbed.footer.text ? ` ${this.embedFooterSeparator} ${lastEmbed.footer.text}` : ''
-				}`;
+				lastEmbed.footer.text =
+					this.footerTextFormatter?.(index, this.pages.length, lastEmbed.footer.text, this.embedFooterSeparator) ??
+					`${this.pageIndexPrefix ? `${this.pageIndexPrefix} ` : ''}${index + 1} / ${this.pages.length}${
+						lastEmbed.footer.text ? ` ${this.embedFooterSeparator} ${lastEmbed.footer.text}` : ''
+					}`;
 			}
 		}
 

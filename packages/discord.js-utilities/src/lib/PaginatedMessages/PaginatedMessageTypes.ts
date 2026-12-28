@@ -210,7 +210,18 @@ export interface PaginatedMessageActionContext {
 }
 
 /**
- * Options for configuring a paginated message.
+ * A formatter that renders the page index text for the embed footer of a {@link PaginatedMessage}.
+ *
+ * @param pageIndex The zero-based index of the page being rendered.
+ * @param pageCount The total amount of pages in the {@link PaginatedMessage}.
+ * @param existingFooterText The footer text already carried by the embed, if any.
+ * @param separator The configured {@link PaginatedMessage.embedFooterSeparator}.
+ * @returns The footer text to display.
+ */
+export type PaginatedMessageFooterTextFormatter = (pageIndex: number, pageCount: number, existingFooterText: string, separator: string) => string;
+
+/**
+ * The options for the {@link PaginatedMessage} class.
  */
 export interface PaginatedMessageOptions {
 	/**
@@ -224,6 +235,20 @@ export interface PaginatedMessageOptions {
 	 * @see {@link PaginatedMessage.embedFooterSeparator}
 	 */
 	embedFooterSeparator?: string;
+
+	/**
+	 * A formatter that renders the page index text for the embed footer.
+	 *
+	 * When provided it replaces the default `pageIndexPrefix` / `embedFooterSeparator` composition entirely,
+	 * which is useful for formats such as `1/10` without spaces.
+	 *
+	 * @param pageIndex The zero-based index of the page being rendered.
+	 * @param pageCount The total amount of pages in this {@link PaginatedMessage}.
+	 * @param existingFooterText The footer text already carried by the embed, if any.
+	 * @param separator The configured {@link PaginatedMessage.embedFooterSeparator}.
+	 * @returns The footer text to display.
+	 */
+	footerTextFormatter?: PaginatedMessageFooterTextFormatter;
 
 	/**
 	 * The prefix to display before the page index.
