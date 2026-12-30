@@ -40,6 +40,12 @@ describe('Timestamp - Display UTC', () => {
 		expect(formatted).toBe('1');
 	});
 
+	test("GIVEN 'Q' for every month THEN returns the quarter", () => {
+		const timestamp = new Timestamp('Q');
+		const quarters = Array.from({ length: 12 }, (_, month) => timestamp.display(new Date(2_019, month, 9)));
+		expect(quarters).toEqual(['1', '1', '1', '2', '2', '2', '3', '3', '3', '4', '4', '4']);
+	});
+
 	test("GIVEN 'M' THEN returns '3'", () => {
 		const timestamp = new Timestamp('M');
 		const formatted = timestamp.display(date);
